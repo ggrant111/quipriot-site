@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quip Riot: the party game for your TV and phones</title>
+<meta name="description" content="Put Quip Riot on the TV, join on your phones and play seven party games together. Free, with nothing to install and no accounts.">
+<link rel="canonical" href="https://quipriot.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quip Riot">
+<meta property="og:title" content="Quip Riot: TV on. Phones out. Let the riot begin.">
+<meta property="og:description" content="Seven party games for one TV and everyone's phones. Free, with nothing to install.">
+<meta property="og:url" content="https://quipriot.app/">
+<meta property="og:image" content="https://quipriot.app/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2a3fae">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/bowlby-one.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bowlby One";src:url(fonts/bowlby-one.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Rubik;src:url(fonts/rubik.woff2) format("woff2");font-weight:300 900;font-display:swap}
+
+/* Colors come from the game: each screen is a flat wall with a darker floor. */
+:root{--wall:#2a3fae;--floor:#101b3d;--ink:#101b3d;--paper:#fbf5e4;--soft:#dbe2ff;--yellow:#ffcf24;--amber:#f2a900;--coral:#ff5a45;
+  --big:"Bowlby One",Impact,sans-serif;--gut:clamp(16px,4vw,48px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;color-scheme:light;background:var(--floor);color:var(--paper);font:400 17px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0;padding:0}
+ol,ul{list-style:none}
+img{display:block;max-width:100%;height:auto}
+[hidden],[data-store=soon] [data-when=live],[data-store=live] [data-when=soon]{display:none!important}
+h1,h2,h3{font-family:var(--big);font-weight:400;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,52px)}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:4px solid var(--yellow);outline-offset:4px;border-radius:12px}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:var(--gut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 28px;border:0;border-radius:999px;background:var(--yellow);color:var(--ink);font:400 19px/1.1 var(--big);text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:0 6px 0 #070d22}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #070d22}
+.btn.small{min-height:44px;padding:8px 20px;font-size:16px;box-shadow:0 4px 0 #070d22}
+
+/* First screen */
+.hero{background:linear-gradient(to top,var(--floor) 0 150px,var(--wall) 150px)}
+header{display:flex;align-items:center;gap:28px;padding-block:18px}
+header img{width:104px}
+header nav{margin-left:auto;display:flex;align-items:center;gap:28px;font-weight:600}
+header nav a:not(.btn){text-decoration:none;padding-block:10px}
+header nav a:not(.btn):hover{text-decoration:underline}
+.first{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,7fr);gap:clamp(28px,4vw,56px);align-items:center;padding-block:clamp(12px,3vw,40px) 44px}
+h1{font-size:clamp(38px,4.3vw,58px)}
+h1 span{display:block}
+.lede{margin-top:20px;font-size:19px;color:var(--soft);max-width:34em}
+.join{margin-top:30px;max-width:440px}
+.join label{display:block;font-weight:600;margin-bottom:8px}
+.join div{display:flex;gap:12px}
+.join input{flex:1 1 130px;width:0;height:64px;border:0;border-radius:20px;background:var(--paper);color:var(--ink);font:400 30px/1 var(--big);letter-spacing:.14em;text-align:center;text-transform:uppercase}
+.join input::placeholder{color:#8f95ab;opacity:1}
+.join .btn{min-height:64px}
+.host{margin-top:22px}
+.host a{font-weight:600}
+
+/* The TV with a round to play */
+.tv{background:#070d22;border-radius:26px;padding:12px}
+.screen{border-radius:16px;overflow:hidden;background:linear-gradient(to top,#6d1234 0 30%,#8f1d45 30%);padding:clamp(16px,2.4vw,30px);display:grid;gap:clamp(12px,1.6vw,20px);text-align:center}
+.legs{height:26px;width:52%;margin:auto;background:linear-gradient(105deg,transparent 0 6%,#070d22 6% 10%,transparent 10% 90%,#070d22 90% 94%,transparent 94%)}
+.screen h2{font-size:clamp(21px,2.7vw,34px);min-height:2.1em;display:grid;place-items:center}
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.6vw,20px)}
+.side{display:grid;grid-template-rows:auto 92px;gap:10px}
+.answer{display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:clamp(136px,14vw,176px);padding:clamp(12px,1.5vw,20px);text-align:left;background:var(--paper);color:var(--ink);border:5px solid var(--paper);border-radius:22px;font:600 clamp(17px,1.9vw,24px)/1.2 Rubik,sans-serif;cursor:pointer;rotate:-1.2deg;transition:scale .15s}
+.side+.side .answer{rotate:1.2deg}
+.answer:hover:not(:disabled){scale:1.03}
+.answer:disabled{cursor:default}
+.answer.won{border-color:var(--yellow)}
+.answer small{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px;min-height:34px}
+.answer b{background:var(--yellow);border-radius:999px;padding:5px 12px;font:400 19px/1.2 var(--big)}
+.votes{display:flex;justify-content:center;gap:clamp(2px,1vw,14px)}
+.votes figure{width:58px;font-weight:600;font-size:14px;line-height:1.2;animation:hop .45s cubic-bezier(.3,1.5,.6,1) backwards}
+.votes img{width:100%;aspect-ratio:200/210}
+@keyframes hop{from{transform:translateY(80px) scale(.6);opacity:0}}
+.call{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;align-content:center;gap:10px 20px;min-height:96px;font:400 clamp(18px,2.1vw,26px)/1.1 var(--big)}
+
+/* How it works, standing on the hero's floor */
+.how{padding-block:56px 88px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:40px}
+.pic{height:230px;display:grid;place-items:end center}
+.steps h3{font-size:24px;margin:22px 0 8px}
+.steps h3 i{font-style:normal;margin-right:8px;color:var(--yellow)}
+.steps p{color:var(--soft)}
+.mini-tv{width:min(100%,310px);border:8px solid #33437f;border-radius:18px;padding:16px;display:flex;align-items:end;justify-content:space-between;height:190px;background:linear-gradient(to top,#070d22 0 28%,var(--wall) 28%)}
+.code{background:var(--paper);color:var(--ink);border-radius:14px;padding:12px 14px;font-weight:600;font-size:14px;text-align:center;align-self:center}
+.code b{display:block;font:400 34px/1.1 var(--big)}
+.mini-tv img{width:46px;margin-bottom:12px}
+.phone{width:168px;height:230px;border:8px solid #33437f;border-bottom:0;border-radius:28px 28px 0 0;padding:20px 14px 0;background:var(--wall);display:grid;gap:10px;align-content:start;text-align:center;font-weight:600;font-size:15px}
+.phone.red{background:#8f1d45}
+.phone span{background:var(--paper);color:var(--ink);border-radius:14px;padding:9px}
+.phone span.k{font:400 22px/1.1 var(--big);letter-spacing:.12em}
+.phone span.go{background:var(--yellow);font:400 16px/1.2 var(--big)}
+.phone img{width:74px;margin:auto}
+.phone p{color:var(--paper);line-height:1.25}
+
+/* Games: swipe sideways, the whole room changes color */
+.games{background:#070d22}
+.games .top{padding-block:64px 24px}
+.pick{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(4px,1vw,16px);margin-top:28px}
+.pick a{display:grid;place-items:center;padding:8px;border-radius:20px;border:4px solid transparent;transition:background .2s}
+.pick a:hover{background:#1b2857}
+.pick a[aria-current=true]{border-color:var(--yellow);background:#1b2857}
+.reel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;position:relative}
+.reel::-webkit-scrollbar{display:none}
+.reel article{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;background:linear-gradient(to top,var(--f) 0 28%,var(--w) 28%)}
+.reel .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:52px 60px;height:100%}
+.reel .shot{border:10px solid #070d22;border-radius:22px;width:100%;aspect-ratio:16/9;object-fit:cover}
+.reel h3{font-size:clamp(30px,4vw,48px)}
+.reel .pitch{font-size:21px;font-weight:600;line-height:1.35;margin-top:14px}
+.reel .more{margin-top:14px}
+.reel .who{margin-top:22px;display:inline-block;background:#070d22;border-radius:999px;padding:8px 18px;font-weight:600}
+[data-g=quip]{--w:#8f1d45;--f:#6d1234}[data-g=fib]{--w:#0b6c9c;--f:#0a4f73}[data-g=trivia]{--w:#a85a00;--f:#7c4100}[data-g=doodle]{--w:#1d7a43;--f:#125430}[data-g=hive]{--w:#4b2a91;--f:#371c70}[data-g=rebus]{--w:#b23a1e;--f:#85270f}[data-g=spy]{--w:#0e6470;--f:#0a4b52}
+
+/* Titles */
+.titles{background:linear-gradient(to top,var(--amber) 0 96px,var(--yellow) 96px);color:var(--ink);padding-top:72px}
+.titles .say{max-width:44em;margin-top:16px;font-size:19px}
+.cast{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:48px;padding-bottom:40px}
+.cast li{display:grid;justify-items:center;align-content:end;text-align:center;gap:10px}
+.cast b{font:400 18px/1.1 var(--big)}
+.cast span{font-size:15px;line-height:1.3}
+.cast img{width:min(100%,132px)}
+
+/* Fire TV app */
+.app{background:#070d22}
+.app .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(28px,5vw,80px);align-items:center;padding-block:72px}
+.app .pic2{width:100%;border-radius:22px;border:10px solid #1b2857}
+.app p{margin-top:16px;font-size:19px;color:var(--soft);max-width:34em}
+.app .act{margin-top:28px}
+/* Amazon's badge: keep its shape and colors, and leave clear space around it. */
+.app .badge{display:inline-block;margin:24px 0 4px}
+.app .badge img{width:240px}
+
+/* Questions and close */
+.ask{background:var(--wall);padding-block:72px}
+.ask dl{display:grid;grid-template-columns:1fr 1fr;gap:32px clamp(28px,5vw,80px);margin-top:36px}
+.ask dt{font-weight:700;font-size:20px;line-height:1.25}
+.ask dd{margin-top:8px;color:var(--soft);max-width:36em}
+.end{background:linear-gradient(to top,var(--floor) 0 72px,var(--wall) 72px)}
+.end .wrap{display:flex;align-items:end;gap:clamp(20px,5vw,72px)}
+.end img{width:clamp(130px,24vw,290px);flex:none;padding-bottom:20px}
+.end .txt{padding-bottom:120px}
+.end .acts{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;margin-top:26px}
+.end .acts a:not(.btn){font-weight:600}
+footer{display:flex;flex-wrap:wrap;gap:8px 28px;padding-block:22px 40px;color:var(--soft);font-size:16px}
+footer a{padding-block:8px}
+footer span{margin-left:auto;padding-block:8px}
+footer small{width:100%;font-size:14px}
+
+@media(max-width:900px){
+  .first{grid-template-columns:minmax(0,1fr);padding-top:8px}
+  .reel .wrap{grid-template-columns:minmax(0,1fr);align-items:start;align-content:start;padding-block:28px 40px}
+  .app .wrap{grid-template-columns:minmax(0,1fr);padding-block:52px}
+  .cast{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:32px}
+}
+@media(min-width:701px) and (max-width:1000px){.mini-tv{padding:10px}.mini-tv .code{padding:10px 8px}.mini-tv .code b{font-size:26px}.mini-tv img{width:34px}.mini-tv img:last-child{display:none}}
+@media(max-width:700px){
+  header nav a:not(.btn){display:none}
+  header img{width:84px}
+  .steps{grid-template-columns:minmax(0,1fr);gap:44px}
+  .pic{height:auto}
+  .cast{column-gap:10px}.cast b{font-size:16px}
+  .pick{display:flex;overflow-x:auto;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);scrollbar-width:none}
+  .pick a{flex:0 0 92px}
+  .ask dl{grid-template-columns:minmax(0,1fr)}
+  .tv{padding:8px;margin-inline:-6px;border-radius:22px}
+  .votes figure{width:38px;font-size:13px}
+  .side{grid-template-rows:auto 64px}
+  .end .wrap{gap:14px}.end .txt{padding-bottom:96px}
+  footer span{margin-left:0;width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<!-- Fire TV app: change data-store to "live" once the app is in the store. Steps are in README.md. -->
+<body data-store="soon">
+
+<div class="hero">
+  <header class="wrap">
+    <a href="#top" id="top"><img src="img/logo.webp" alt="Quip Riot" width="440" height="366"></a>
+    <nav aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#games">Games</a>
+      <a href="#fire-tv">Fire TV</a>
+      <a href="#questions">Questions</a>
+      <a class="btn small" href="https://play.quipriot.app/join">Join a game</a>
+    </nav>
+  </header>
+
+  <main class="wrap first">
+    <div>
+      <h1><span>TV on.</span> <span>Phones out.</span> <span>Let the riot begin.</span></h1>
+      <p class="lede">Seven party games for one TV and everyone's phones. It's free, and your friends don't install a thing.</p>
+      <div class="join">
+        <label for="code">Got a code from the TV?</label>
+        <div>
+          <input id="code" maxlength="4" placeholder="ABCD" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go">
+          <a class="btn" id="join" href="https://play.quipriot.app/join">Join a game</a>
+        </div>
+      </div>
+      <p class="host">Starting the party? <a href="https://play.quipriot.app/">Host a game on your TV</a></p>
+    </div>
+
+    <section aria-label="Try a round">
+      <div class="tv"><div class="screen" id="round">
+        <h2 id="prompt">What your fridge whispers at night</h2>
+        <div class="duel">
+          <div class="side"><button class="answer" id="a0"><span>You were just here</span><small>by Maya</small></button><div class="votes" id="v0"></div></div>
+          <div class="side"><button class="answer" id="a1"><span>The yogurt knows</span><small>by Jordan</small></button><div class="votes" id="v1"></div></div>
+        </div>
+        <div class="call"><span id="call" role="status">Tap the funnier one</span><button class="btn small" id="next" hidden>Next round</button></div>
+      </div></div>
+      <div class="legs"></div>
+    </section>
+  </main>
+</div>
+
+<section class="how wrap" id="how">
+  <h2>Playing in about a minute</h2>
+  <ol class="steps">
+    <li>
+      <div class="pic"><div class="mini-tv" aria-hidden="true"><div class="code">Room code<b>RIOT</b></div><img src="img/bow.svg" alt=""><img src="img/cap.svg" alt=""></div></div>
+      <h3><i>1</i> Put it on the TV</h3>
+      <p><span data-when="live">Open the Fire TV app. No Fire TV? </span>Open play.quipriot.app on a TV browser or a laptop plugged into the TV, then choose Host a game.</p>
+    </li>
+    <li>
+      <div class="pic"><div class="phone" aria-hidden="true"><span class="k">RIOT</span><span>Priya</span><img src="img/beanie.svg" alt=""></div></div>
+      <h3><i>2</i> Join by phone</h3>
+      <p>Scan the code on the TV, or type the four letters here. Pick a name and a character and you're in.</p>
+    </li>
+    <li>
+      <div class="pic"><div class="phone red" aria-hidden="true"><p>What your fridge whispers at night</p><span>The yogurt knows</span><span class="go">Send it</span></div></div>
+      <h3><i>3</i> Answer, draw, vote</h3>
+      <p>You play on your phone and the TV shows the whole room what happened. Latecomers can jump in mid-game.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="games" id="games">
+  <div class="wrap top">
+    <h2>Seven games, one room code</h2>
+    <nav class="pick" id="pick" aria-label="Games">
+      <a href="#g-quip"><img src="img/art-quip.webp" alt="Quip Riot" width="420" height="420"></a>
+      <a href="#g-fib"><img src="img/art-fib.webp" alt="Big Fat Fib" width="420" height="420"></a>
+      <a href="#g-trivia"><img src="img/art-trivia.webp" alt="Brain Blitz" width="420" height="420"></a>
+      <a href="#g-doodle"><img src="img/art-doodle.webp" alt="Doodle Dash" width="420" height="420"></a>
+      <a href="#g-hive"><img src="img/art-hive.webp" alt="Hive Mind" width="420" height="420"></a>
+      <a href="#g-rebus"><img src="img/art-rebus.webp" alt="Rebus Riot" width="420" height="420"></a>
+      <a href="#g-spy"><img src="img/art-spy.webp" alt="Odd One Out" width="420" height="420"></a>
+    </nav>
+  </div>
+  <div class="reel" id="reel" tabindex="0" role="region" aria-label="Game details, scroll sideways">
+    <article id="g-quip" data-g="quip"><div class="wrap">
+      <img class="shot" src="img/tv-quip.webp" alt="Two answers to the same prompt side by side on the TV, with the voters standing under their pick" width="1200" height="675">
+      <div><h3>Quip Riot</h3><p class="pitch">Write the funniest answer. Win the head-to-head vote.</p><p class="more">Two answers go up against each other and everyone else picks a favorite. Win every vote for a clean sweep bonus.</p><p class="who">3 to 8 players, or solo</p></div>
+    </div></article>
+    <article id="g-fib" data-g="fib"><div class="wrap">
+      <img class="shot" src="img/tv-fib.webp" alt="A fact with a missing word and six possible answers, five of them made up by players" width="1200" height="675" loading="lazy">
+      <div><h3>Big Fat Fib</h3><p class="pitch">Fake an answer to a weird fact. Fool your friends, find the truth.</p><p class="more">You score for spotting the real answer, and again for every friend who falls for yours.</p><p class="who">3 to 8 players, or solo</p></div>
+    </div></article>
+    <article id="g-trivia" data-g="trivia"><div class="wrap">
+      <img class="shot" src="img/tv-trivia.webp" alt="A trivia question on the TV with the right answer lit up" width="1200" height="675" loading="lazy">
+      <div><h3>Brain Blitz</h3><p class="pitch">Quick-fire trivia. Fast answers and streaks score big.</p><p class="more">On team questions the other side can steal. Before the last one, you say how sure you are.</p><p class="who">2 to 8 players, or solo</p></div>
+    </div></article>
+    <article id="g-doodle" data-g="doodle"><div class="wrap">
+      <img class="shot" src="img/tv-doodle.webp" alt="A purple drawing of a smiling face in a crown, with guesses beside it" width="1200" height="675" loading="lazy">
+      <div><h3>Doodle Dash</h3><p class="pitch">Draw on your phone while everyone guesses on the big screen.</p><p class="more">Every line shows up live. The artist scores too, so draw it badly but clearly.</p><p class="who">3 to 8 players</p></div>
+    </div></article>
+    <article id="g-hive" data-g="hive"><div class="wrap">
+      <img class="shot" src="img/tv-hive.webp" alt="Players grouped under the answer most of the room picked" width="1200" height="675" loading="lazy">
+      <div><h3>Hive Mind</h3><p class="pitch">Would you rather? Side with the crowd to score.</p><p class="more">There's no right answer, only the popular one. Some rounds are about guessing what one player chose.</p><p class="who">3 to 8 players</p></div>
+    </div></article>
+    <article id="g-rebus" data-g="rebus"><div class="wrap">
+      <img class="shot" src="img/tv-rebus.webp" alt="A picture puzzle showing a moon, a plus sign and a person walking" width="1200" height="675" loading="lazy">
+      <div><h3>Rebus Riot</h3><p class="pitch">Crack picture-word puzzles against the clock.</p><p class="more">You get three guesses. Hints turn up as time runs out, but they cost you points.</p><p class="who">2 to 8 players, or solo</p></div>
+    </div></article>
+    <article id="g-spy" data-g="spy"><div class="wrap">
+      <img class="shot" src="img/tv-spy.webp" alt="A board of possible secret words beside the one-word clue each player gave" width="802" height="451" loading="lazy">
+      <div><h3>Odd One Out</h3><p class="pitch">Everyone knows the secret word, except the spy.</p><p class="more">Give a one-word clue, then argue for 45 seconds and vote. Too obvious helps the spy. Too vague looks guilty.</p><p class="who">3 to 8 players, or solo</p></div>
+    </div></article>
+  </div>
+</section>
+
+<section class="titles"><div class="wrap">
+  <h2>Everyone goes home with a title</h2>
+  <p class="say">Play one game, or start the show: three games in a row with one running score, in about 20 minutes. There's one champion, and a title for every player.</p>
+  <ul class="cast">
+    <li><b>Smoothest liar</b><span>fooled people 6 times</span><img src="img/phones.svg" alt=""></li>
+    <li><b>Queen bee</b><span>sided with the crowd</span><img src="img/antennae.svg" alt=""></li>
+    <li><b>Truth hound</b><span>sniffed out the truth</span><img src="img/cowboy.svg" alt=""></li>
+    <li><b>Most trusting</b><span>fell for 4 fibs</span><img src="img/bow.svg" alt=""></li>
+    <li><b>Snack captain</b><span>had their priorities right</span><img src="img/party.svg" alt=""></li>
+    <li><b>Most mysterious</b><span>gave nothing away</span><img src="img/sprout.svg" alt=""></li>
+  </ul>
+</div></section>
+
+<section class="app" id="fire-tv"><div class="wrap">
+  <img class="pic2" src="img/firetv.webp" alt="The Quip Riot logo and its running mascot" width="960" height="540" loading="lazy">
+  <div>
+    <h2>Quip Riot for Fire TV</h2>
+    <div data-when="soon">
+      <p>Our Fire TV app is coming soon. Open it with your remote, and the room code is waiting on the screen.</p>
+      <p>You can play today in a browser on your TV or laptop.</p>
+      <a class="btn act" href="https://play.quipriot.app/">Host a game</a>
+    </div>
+    <div data-when="live">
+      <p>Get the app, open it with your remote, and the room code is waiting on the screen. Only the TV needs it. Everyone else joins by phone.</p>
+      <a class="badge" href="https://www.amazon.com/gp/product/ASIN/ref=mas_pm_quip_riot"><img src="img/amazon-appstore-badge.png" alt="Available at Amazon Appstore" width="572" height="168" loading="lazy"></a>
+      <p>On your Fire TV, you can also search for Quip Riot.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="ask" id="questions"><div class="wrap">
+  <h2>Before you invite everyone</h2>
+  <dl>
+    <div><dt>Is it really free?</dt><dd>Yes. There are no ads and nothing to buy.</dd></div>
+    <div><dt>Do my friends need an app or an account?</dt><dd>No. They join in their phone's web browser. A tablet or laptop works too.</dd></div>
+    <div><dt>Can kids play?</dt><dd>Yes. The host picks Kids, Family or Adults. Kids and Family use gentler questions and block rude words.</dd></div>
+    <div><dt>How many people can play?</dt><dd>Up to eight in a room. Most games need three, two of them work with two, and five can be played solo.</dd></div>
+    <div><dt>Is there a Fire TV app?</dt><dd><span data-when="soon">It's coming soon. Until then, use a TV browser or a laptop plugged into the TV.</span><span data-when="live">Yes, and it's free. <a href="#fire-tv">Get the Fire TV app</a></span></dd></div>
+    <div><dt>My code isn't working</dt><dd>Check the four letters against the TV. Rooms close after about a day, so an old code needs a new room. <a href="https://play.quipriot.app/support">Get more help</a></dd></div>
+  </dl>
+</div></section>
+
+<section class="end"><div class="wrap">
+  <img src="img/mascot-celebrate.webp" alt="The Quip Riot mascot in a crown and sunglasses, celebrating">
+  <div class="txt">
+    <h2>How funny are your friends, really?</h2>
+    <div class="acts"><a class="btn" href="https://play.quipriot.app/join">Join a game</a><a href="https://play.quipriot.app/">Host a game on your TV</a></div>
+  </div>
+</div></section>
+
+<footer class="wrap">
+  <a href="https://play.quipriot.app/terms">Rules</a>
+  <a href="https://play.quipriot.app/privacy">Privacy</a>
+  <a href="https://play.quipriot.app/support">Help and support</a>
+  <span>© 2026 Quip Riot</span>
+  <small>Amazon, Fire TV and all related marks are trademarks of Amazon.com, Inc. or its affiliates.</small>
+</footer>
+
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+
+  // The room code travels to the game's own join page, which asks for a name.
+  const code = $("code"), join = $("join"), joinPage = join.href;
+  const sync = () => {
+    code.value = code.value.toUpperCase().replace(/[^A-Z]/g, "");
+    join.href = code.value ? joinPage + "?code=" + code.value : joinPage;
+  };
+  code.addEventListener("input", sync);
+  code.addEventListener("keydown", (e) => { if (e.key === "Enter") { sync(); join.click(); } });
+  sync();
+
+  // A round to try. The prompts are from the game; votes[i] is the side each guest picks.
+  const ROUNDS = [
+    { q: "What your fridge whispers at night", a: ["You were just here", "The yogurt knows"], votes: [1, 0, 1] },
+    { q: "A bad slogan for a dentist", a: ["You'll feel everything", "We found a tooth. Probably yours."], votes: [1, 1, 0] },
+    { q: "An unhelpful thing for a GPS to say", a: ["Turn left where the barn used to be", "Honestly? I'd just move here."], votes: [0, 0, 0] },
+    { q: "A useless invention", a: ["Waterproof tea bags", "A smoke alarm with a snooze button"], votes: [0, 1, 1] },
+  ];
+  const BY = ["Maya", "Jordan"];
+  const GUESTS = [["Leo", "phones"], ["Priya", "beanie"], ["Sam", "party"], ["You", "sprout"]];
+  let n = 0;
+  const show = () => {
+    const r = ROUNDS[n];
+    $("prompt").textContent = r.q;
+    r.a.forEach((text, i) => {
+      const card = $("a" + i);
+      card.disabled = false;
+      card.classList.remove("won");
+      card.children[0].textContent = text;
+      card.children[1].textContent = "by " + BY[i];
+      $("v" + i).replaceChildren();
+    });
+    $("call").textContent = "Tap the funnier one";
+    $("next").hidden = true;
+  };
+  const vote = (mine) => {
+    const picks = [...ROUNDS[n].votes, mine], count = [0, 0];
+    picks.forEach((side, i) => {
+      count[side]++;
+      const f = document.createElement("figure"), img = new Image();
+      img.src = `img/${GUESTS[i][1]}.svg`; img.alt = "";
+      f.append(img, GUESTS[i][0]);
+      f.style.animationDelay = i * 0.12 + "s";
+      $("v" + side).append(f);
+    });
+    const [x, y] = count, win = x > y ? 0 : 1;
+    count.forEach((c, i) => {
+      $("a" + i).disabled = true;
+      if (c) { const b = document.createElement("b"); b.textContent = "+" + c * 100; $("a" + i).children[1].append(b); }
+    });
+    if (x !== y) $("a" + win).classList.add("won");
+    $("call").textContent = x === y ? "Dead heat!" : Math.min(x, y) === 0 ? `Clean sweep for ${BY[win]}!` : `${BY[win]} takes it, ${Math.max(x, y)} to ${Math.min(x, y)}`;
+    $("next").hidden = false;
+    $("next").focus({ preventScroll: true });
+  };
+  [0, 1].forEach((i) => $("a" + i).addEventListener("click", () => vote(i)));
+  $("next").addEventListener("click", () => { n = (n + 1) % ROUNDS.length; show(); $("a0").focus({ preventScroll: true }); });
+
+  // Game picker: moves the sideways reel, and follows it when someone swipes.
+  const reel = $("reel"), tabs = [...$("pick").children], pages = [...reel.children];
+  const mark = (k) => tabs.forEach((t, i) => t.setAttribute("aria-current", i === k));
+  const row = $("pick");
+  let at = 0;
+  const follow = () => {
+    const k = Math.round(reel.scrollLeft / reel.clientWidth);
+    if (k === at) return;
+    at = k; mark(k);
+    row.scrollTo({ left: tabs[k].offsetLeft - row.offsetLeft - row.clientWidth / 2 + 46, behavior: "smooth" });
+  };
+  const go = (k) => reel.scrollTo({ left: k * reel.clientWidth, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+  tabs.forEach((t, i) => t.addEventListener("click", (e) => { e.preventDefault(); go(i); }));
+  reel.addEventListener("scroll", follow, { passive: true });
+  reel.addEventListener("keydown", (e) => {
+    const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (d) { e.preventDefault(); go(Math.max(0, Math.min(pages.length - 1, at + d))); }
+  });
+  addEventListener("resize", () => reel.scrollTo({ left: at * reel.clientWidth, behavior: "instant" }));
+  mark(0);
+}
+</script>
+</body>
+</html>
